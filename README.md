@@ -6,7 +6,7 @@ Document purpose: Quick reference guide providing an Overview + How-To for all O
 ## 1) compare-incidents-service
 - Location: folder `compareAndCollectIncidents` (فيها `docker-compose.yml`).
 - Path: /home/ubuntu/compareAndCollectIncidents/
-- Purpose: Docker service بتعمل listen على Postgres (event table) وتشوف الـ transactions اللي حالتها Active/In-Progress، وتقارنها مع Camunda بالـ `event_id`.
+- Purpose: Docker service بتعمل listen على Postgres (event table) وتشوف الـ incidents اللي حالتها Active/In-Progress، وتقارنها مع Camunda بالـ `event_id`.
 - **Results Table**: `issues_and_complains_system.compare_incidents` - بيحفظ فيه نتائج المقارنة مع `incident_date` (وقت تحديث حالة المعاملة من Active إلى Finished)
 - Logic:
   - لو موجودة في Camunda → تمام.
@@ -89,7 +89,7 @@ sudo crontab -e
 
 ## 5) cleanup break table (Cron كل 10 دقايق)
 - Purpose: تنظيف الـ Map من الكسور/مناطق الإصلاحات اللي مالهاش معاملات مرتبطة:
-  - لو مفيش record في `event` table → يحذف من جدول الـ break/repairs .
+  - لو مفيش record في `event` table → يحذف من جدول الـ break/maintenance .
   - لو موجودة بس حالة الـ event منتهية → يحدّث حالة الكسر/الإصلاح إلى Finished برضه.
 - Schedule: مجدول via cron كل 10 دقائق.
 - Path: /home/ubuntu/cleanup-break-table/
